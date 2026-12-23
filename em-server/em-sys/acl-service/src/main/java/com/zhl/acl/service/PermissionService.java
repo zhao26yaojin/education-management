@@ -6,6 +6,7 @@ import java.util.List;
 import java.lang.Long;
 import com.zhl.acl.model.convert.PermissionConverter;
 import com.zhl.acl.mapper.PermissionMapper;
+import com.zhl.acl.model.vo.PermissionNode;
 import com.zhl.acl.model.qo.PermissionQo;
 import com.zhl.acl.model.vo.PermissionRoleNode;
 import com.zhl.acl.model.qo.PermissionRoleQo;
@@ -38,14 +39,19 @@ public class PermissionService extends ServiceImpl<PermissionMapper, SysPermissi
 		return this.list(lambdaQueryWrapper);
 	}
 
-	public List<PermissionVo> selectVoList(PermissionQo permissionQo){
+	public List<PermissionNode> selectVoTree(PermissionQo permissionQo){
 		List<SysPermission> sysPermissionList = selectList(permissionQo);
-		return PermissionConverter.entityListToVoList(sysPermissionList);
+		return PermissionConverter.entityListToTree(sysPermissionList);
 	}
 
 	public List<SysPermission> selectList(PermissionQo permissionQo){
 		LambdaQueryWrapper<SysPermission> lambdaQueryWrapper = baseMapper.getQueryWrapper(permissionQo);
 		return this.list(lambdaQueryWrapper);
+	}
+
+	public List<PermissionVo> selectVoList(PermissionQo permissionQo){
+		List<SysPermission> sysPermissionList = selectList(permissionQo);
+		return PermissionConverter.entityListToVoList(sysPermissionList);
 	}
 
 	public PermissionVo selectVo(PermissionQo permissionQo){

@@ -3,6 +3,7 @@ package com.zhl.acl.model.convert;
 import org.springframework.beans.BeanUtils;
 import java.util.List;
 import com.google.common.collect.Lists;
+import com.zhl.acl.model.vo.PermissionNode;
 import com.zhl.acl.model.vo.PermissionRoleNode;
 import com.zhl.acl.model.vo.PermissionVo;
 import com.zhl.acl.model.entity.SysPermission;
@@ -34,6 +35,32 @@ public class PermissionConverter {
 		BeanUtils.copyProperties(sysPermission, permissionRoleNode);
 
 		return permissionRoleNode;
+	}
+
+	public static List<PermissionNode> entityListToTree(List<SysPermission> sysPermissionList){
+		List<PermissionNode> permissionNodeList = Lists.newArrayList();
+
+		for (SysPermission sysPermission : sysPermissionList) {
+			if (sysPermission == null) {
+				return null;
+			}
+			PermissionNode permissionNode = entityToNode(sysPermission);
+			permissionNodeList.add(permissionNode);
+		}
+
+		permissionNodeList = TreeUtil.buildTree(permissionNodeList);
+		return permissionNodeList;
+	}
+
+	public static PermissionNode entityToNode(SysPermission sysPermission){
+		PermissionNode permissionNode = new PermissionNode();
+
+		if (sysPermission == null) {
+			return null;
+		}
+		BeanUtils.copyProperties(sysPermission, permissionNode);
+
+		return permissionNode;
 	}
 
 	public static List<PermissionVo> entityListToVoList(List<SysPermission> sysPermissionList){

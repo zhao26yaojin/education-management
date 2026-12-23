@@ -26,9 +26,10 @@
 <script setup>
 import { getDetail as getTeacherDetail, saveForm as saveTeacherForm } from "@/api/edu/teacher"
 import { onMounted, reactive } from "vue"
-import { useRoute } from "vue-router"
+import { useRoute, useRouter } from "vue-router"
 
 const route = useRoute()
+const router = useRouter()
 const teacher = reactive({
 	id: null,
 	name: '',
@@ -43,6 +44,11 @@ const onSaveTeacherForm = async () => {
 		message: success ? "保存成功": result,
 		type: success ? "success": "error"
 	})
+
+	if (success) {
+		router.push("/teacher/list")
+	}
+
 }
 const onGetTeacherDetail = async () => {
 	const id = route.query.id

@@ -8,4 +8,6 @@ public class ExceptionConstants {
 
 	public static final String DELETE_FAIL = "删除失败";
 
+	public static final String SAVE_FAIL = "保存失败";
+
 }

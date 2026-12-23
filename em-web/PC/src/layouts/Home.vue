@@ -8,7 +8,7 @@
 						<span>teacher</span>
 					</template>
 					<el-menu-item index="/teacher/list">list</el-menu-item>
-					<el-menu-item index="/teacher/edit">edit</el-menu-item>
+					<el-menu-item index="/teacher/form">form</el-menu-item>
 				</el-sub-menu>
 				<el-sub-menu index="/course">
 					<template #title>

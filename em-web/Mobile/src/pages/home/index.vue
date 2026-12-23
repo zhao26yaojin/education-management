@@ -6,8 +6,8 @@
 		</view>
 		<TeacherList v-if="selectL2Menu === 'home_teacher'">
 		</TeacherList>
-		<TeacherEdit v-if="selectL2Menu === 'home_teacher'">
-		</TeacherEdit>
+		<TeacherForm v-if="selectL2Menu === 'home_teacher'">
+		</TeacherForm>
 		<CourseList v-if="selectL2Menu === 'home_course'">
 		</CourseList>
 		<SysUserList v-if="selectL2Menu === 'home_sys'">
@@ -47,8 +47,8 @@
 		</view>
 		<TeacherList v-if="selectL2Menu === 'home_teacher'">
 		</TeacherList>
-		<TeacherEdit v-if="selectL2Menu === 'home_teacher'">
-		</TeacherEdit>
+		<TeacherForm v-if="selectL2Menu === 'home_teacher'">
+		</TeacherForm>
 		<CourseList v-if="selectL2Menu === 'home_course'">
 		</CourseList>
 		<SysUserList v-if="selectL2Menu === 'home_sys'">
@@ -79,8 +79,8 @@
 		</view>
 		<TeacherList v-if="selectL2Menu === 'home_teacher'">
 		</TeacherList>
-		<TeacherEdit v-if="selectL2Menu === 'home_teacher'">
-		</TeacherEdit>
+		<TeacherForm v-if="selectL2Menu === 'home_teacher'">
+		</TeacherForm>
 		<CourseList v-if="selectL2Menu === 'home_course'">
 		</CourseList>
 		<SysUserList v-if="selectL2Menu === 'home_sys'">

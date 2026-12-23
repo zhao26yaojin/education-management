@@ -1,4 +1,14 @@
 <template>
+	<div>
+		<el-dialog v-model="permissionTreeDialog.visible" title="Assign" width="600px" @opened="onFindRolePermissionPermissionIdList(); onGetPermissionTree()">
+			<el-tree :data="permissionTree" node-key="id" :props="{ label: 'name' }" default-expand-all ref="permissionTreeRef" show-checkbox check-strictly>
+			</el-tree>
+			<template #footer>
+				<el-button @click="permissionTreeDialog.visible = false">Cancel</el-button>
+				<el-button type="primary" @click="onRefreshRolePermissionPermissionIdList">Save</el-button>
+			</template>
+		</el-dialog>
+	</div>
 	<div class="frame">
 		<el-form :inline="true" :model="roleQuery" class="form-inline">
 			<el-form-item label="角色名">
@@ -26,11 +36,50 @@
 	</div>
 </template>
 <script setup>
+import { getTree as getPermissionTree } from "@/api/sys/permission"
 import { deleteByIds as deleteRoleByIds, getList as getRoleList } from "@/api/sys/role"
-import { onMounted, reactive } from "vue"
+import { findPermissionIdList as findRolePermissionPermissionIdList, refreshPermissionIdList as refreshRolePermissionPermissionIdList } from "@/api/sys/rolePermission"
+import { onMounted, reactive, ref } from "vue"
 import { useRouter } from "vue-router"
 
 const router = useRouter()
+const permissionTreeDialog = reactive({
+	visible: false,
+	roleId: null
+})
+const permissionTreeRef = ref()
+const permissionTree = reactive([])
+const onGetPermissionTree = async () => {
+	const { result } = await getPermissionTree()
+
+	permissionTree.splice(0, permissionTree.length)
+
+	if (result && result.length > 0) {
+		permissionTree.push(...result)
+	}
+
+}
+const onFindRolePermissionPermissionIdList = async () => {
+	const query = {
+		roleId: permissionTreeDialog.id
+	}
+	const { result } = await findRolePermissionPermissionIdList(query)
+	const permissionIdList = result || []
+
+	permissionTreeRef.value.setCheckedKeys(permissionIdList)
+}
+const onRefreshRolePermissionPermissionIdList = async () => {
+	const permissionIdList = permissionTreeRef.value.getCheckedKeys()
+
+	const query = {
+		roleId: permissionTreeDialog.id
+	}
+	await refreshRolePermissionPermissionIdList(permissionIdList, query)
+
+	ElMessage.success("保存成功")
+
+	permissionTreeDialog.visible = false
+}
 const roleQuery = reactive({name: ''})
 const roleList = reactive([])
 const onGetRoleList = async () => {
@@ -74,6 +123,11 @@ const onDeleteRoleByIds = async row => {
 	ElMessage.success("删除成功")
 
 	onGetRoleList()
+}
+const onAssignRole = row => {
+	permissionTreeDialog.id = row.id
+
+	permissionTreeDialog.visible = true
 }
 onMounted(() => onGetRoleList())
 

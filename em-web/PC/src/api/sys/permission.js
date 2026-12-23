@@ -7,6 +7,13 @@ export function getRoleTree(params){
 		params: params
 	})
 }
+export function getTree(params){
+	return service({
+		url: `/acl/permission/tree`,
+		method: "get",
+		params: params
+	})
+}
 export function getList(params){
 	return service({
 		url: `/acl/permission/list`,
