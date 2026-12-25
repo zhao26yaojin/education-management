@@ -34,7 +34,15 @@ const responseSuccess = response => {
 }
 
 const responseError = error => {
+	if (error.response && error.response.status == 401) {
+		localStorage.removeItem("token")
+
+		location.reload()
+	}
+
+
 	return Promise.reject(error)
 }
+
 service.interceptors.response.use(responseSuccess, responseError)
 export default service

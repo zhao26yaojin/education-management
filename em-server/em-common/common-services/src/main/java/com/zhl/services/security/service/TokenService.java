@@ -85,6 +85,31 @@ public class TokenService
     }
 	
 	/**
+     * 删除用户登录态（退出登录），令牌为空或无效时忽略
+     *
+     * @param token 令牌
+     */
+    public void delLoginUser(String token)
+    {
+        if (StringUtils.isEmpty(token))
+        {
+            return;
+        }
+
+        String userKey;
+        try
+        {
+            userKey = JwtUtil.getUserKey(token);
+        }
+        catch (Exception e)
+        {
+            log.warn("退出登录时令牌无效'{}'", e.getMessage());
+            return;
+        }
+        redisService.deleteObject(getTokenKey(userKey));
+    }
+
+	/**
      * 验证令牌有效期，相差不足10分钟，自动刷新缓存
      *
      * @param loginUser

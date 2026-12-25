@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.zhl.utils.rest.RestResponse;
 import com.zhl.services.security.util.SecurityUtil;
 import java.lang.String;
+import com.zhl.services.security.service.TokenService;
 import com.zhl.acl.model.qo.UserAuthQo;
 import com.zhl.acl.model.vo.UserAuthVo;
 import com.zhl.acl.model.qo.UserQo;
@@ -24,6 +25,9 @@ public class UserController {
 
 	@Autowired
 	private UserService userService;
+
+	@Autowired
+	private TokenService tokenService;
 
 	@PostMapping("/auth/login")
 	public RestResponse<UserAuthVo> login(@RequestBody UserAuthQo userAuthQo){
@@ -44,6 +48,29 @@ public class UserController {
 		userAuthQo.setId(SecurityUtil.getUserId());
 		UserAuthVo userAuthVo = userService.selectAuthVo(userAuthQo);
 		return RestResponse.ok(userAuthVo);
+	}
+
+	@PostMapping("/auth/logout")
+	public RestResponse<String> logout(){
+		tokenService.delLoginUser(SecurityUtil.getToken());
+
+		return RestResponse.ok();
+	}
+
+	@PostMapping("/auth/register")
+	public RestResponse<String> register(@RequestBody UserAuthVo userAuthVo){
+		if (userAuthVo == null) {
+			return null;
+		}
+		String message = userService.register(userAuthVo);
+
+		if (message == null) {
+			return RestResponse.ok();
+		}
+
+		else {
+			return RestResponse.error(message);
+		}
 	}
 
 	@GetMapping("/list")

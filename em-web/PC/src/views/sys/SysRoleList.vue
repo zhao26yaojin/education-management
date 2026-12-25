@@ -105,7 +105,7 @@ const onEditRole = row => {
 }
 const onDeleteRoleByIds = async row => {
 	try {
-		ElMessageBox.confirm("确定删除吗？", "提示", {
+		await ElMessageBox.confirm("确定删除吗？", "提示", {
 			confirmButtonText: "是",
 			cancelButtonText: "否",
 			type: "warning"

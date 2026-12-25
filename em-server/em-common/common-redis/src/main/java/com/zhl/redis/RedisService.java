@@ -43,6 +43,17 @@ public class RedisService
     }
 
     /**
+     * 删除单个对象
+     *
+     * @param key 缓存键值
+     * @return true 删除成功 false key不存在
+     */
+    public Boolean deleteObject(final String key)
+    {
+        return redisTemplate.delete(key);
+    }
+
+    /**
      * 判断 key是否存在
      *
      * @param key 键

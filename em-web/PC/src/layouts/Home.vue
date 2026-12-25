@@ -35,12 +35,54 @@
 				</el-sub-menu>
 			</el-menu>
 		</div>
-		<router-view>
-		</router-view>
+		<div class="main">
+			<div class="navbar">
+				<el-dropdown>
+					<span>{{ userStore.userInfo?.name }}</span>
+					<template #dropdown>
+						<el-dropdown-menu>
+							<el-dropdown-item @click="onLogout">退出登录</el-dropdown-item>
+						</el-dropdown-menu>
+					</template>
+				</el-dropdown>
+			</div>
+			<router-view>
+			</router-view>
+		</div>
 	</div>
 </template>
 <script setup>
+import useUserStore from "@/store/modules/user"
+import { logout } from "@/api/sys/user"
 
+const userStore = useUserStore()
+const onLogout = async () => {
+	try {
+		await ElMessageBox.confirm("确定退出登录吗？", "提示", {
+			confirmButtonText: "是",
+			cancelButtonText: "否",
+			type: "warning"
+		})
+	}
+
+
+	catch {
+		return 
+	}
+
+
+	try {
+		await logout()
+	}
+
+
+	finally {
+		userStore.clearUserInfo()
+
+		location.reload()
+	}
+
+}
 
 </script>
 <style scoped>
@@ -51,6 +93,7 @@
 
 .sidebar {
 	width: 200px;
+	flex-shrink: 0;
 	background-color: #ffb8e7;
 }
 
@@ -60,6 +103,19 @@
 	font-size: 20px;
 	text-align: center;
 	line-height: 50px;
+}
+
+.main {
+	flex: 1;
+}
+
+.navbar {
+	height: 50px;
+	padding: 0 20px;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	border-bottom: 1px solid #e6e6e6;
 }
 
 

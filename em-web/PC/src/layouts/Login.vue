@@ -1,16 +1,17 @@
 <template>
 	<div class="form">
-		<el-form :model="userAuth" class="form-inline">
+		<el-form :model="userAuth" label-width="80px" class="form-inline">
 			<el-form-item label="用户名">
 				<el-input v-model="userAuth.name" placeholder="name" clearable>
 				</el-input>
 			</el-form-item>
 			<el-form-item label="密码">
-				<el-input v-model="userAuth.password" placeholder="password" clearable>
+				<el-input v-model="userAuth.password" placeholder="password" clearable type="password">
 				</el-input>
 			</el-form-item>
 			<el-form-item>
 				<el-button type="primary" @click="onLogin">Login</el-button>
+				<router-link to="/register" style="margin-left: 12px">没有账号？去注册</router-link>
 			</el-form-item>
 		</el-form>
 	</div>
@@ -21,6 +22,7 @@ import { login } from "@/api/sys/user"
 import { reactive } from "vue"
 import { useRouter } from "vue-router"
 
+const router = useRouter()
 const userAuth = reactive({
 	id: null,
 	name: '',

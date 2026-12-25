@@ -15,6 +15,11 @@ import com.zhl.acl.model.entity.SysRole;
 @Service
 public class RoleService extends ServiceImpl<RoleMapper, SysRole> {
 
+	public SysRole selectEntity(RoleQo roleQo){
+		LambdaQueryWrapper<SysRole> lambdaQueryWrapper = baseMapper.getQueryWrapper(roleQo);
+		return this.getOne(lambdaQueryWrapper, false);
+	}
+
 	public List<RoleVo> selectVoList(RoleQo roleQo){
 		List<SysRole> sysRoleList = selectList(roleQo);
 		return RoleConverter.entityListToVoList(sysRoleList);
@@ -36,11 +41,6 @@ public class RoleService extends ServiceImpl<RoleMapper, SysRole> {
 	public RoleVo selectVo(RoleQo roleQo){
 		SysRole entity = selectEntity(roleQo);
 		return RoleConverter.entityToVo(entity);
-	}
-
-	public SysRole selectEntity(RoleQo roleQo){
-		LambdaQueryWrapper<SysRole> lambdaQueryWrapper = baseMapper.getQueryWrapper(roleQo);
-		return this.getOne(lambdaQueryWrapper, false);
 	}
 
 	public boolean saveVo(RoleVo roleVo){

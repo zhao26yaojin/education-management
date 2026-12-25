@@ -9,5 +9,5 @@ CREATE TABLE `sys_user`  (
   `status` int(0) NOT NULL  COMMENT "状态",
   `deleted` bigint(0) NULL DEFAULT NULL  COMMENT "逻辑删除",
   PRIMARY KEY (`id`) USING BTREE,
-  INDEX `idx_name`(`name`) USING BTREE COMMENT '用户名索引'
+  UNIQUE INDEX `idx_name`(`name`) USING BTREE COMMENT '用户名索引'
 ) ENGINE = InnoDB CHARACTER SET = utf8mb3 COLLATE = utf8mb3_general_ci COMMENT = 'user表' ROW_FORMAT = Dynamic;

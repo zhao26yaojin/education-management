@@ -20,6 +20,17 @@ public class UserConverter {
 		return userAuthVo;
 	}
 
+	public static SysUser authVoToEntity(UserAuthVo userAuthVo){
+		SysUser sysUser = new SysUser();
+
+		if (userAuthVo == null) {
+			return null;
+		}
+		BeanUtils.copyProperties(userAuthVo, sysUser);
+
+		return sysUser;
+	}
+
 	public static List<UserVo> entityListToVoList(List<SysUser> sysUserList){
 		List<UserVo> userVoList = Lists.newArrayList();
 

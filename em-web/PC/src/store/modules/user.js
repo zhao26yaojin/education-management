@@ -29,8 +29,16 @@ const useUserStore = defineStore("user", () => {
 		}
 
 
-		const loginInfo = await getLoginInfo()
+		const { result: loginInfo } = await getLoginInfo()
 		userInfo.value = loginInfo
+	}
+
+	const clearUserInfo = () => {
+		token.value = null
+
+		userInfo.value = null
+
+		localStorage.removeItem("token")
 	}
 
 	const setUserInfo = result => {
@@ -43,6 +51,6 @@ const useUserStore = defineStore("user", () => {
 		localStorage.setItem("token", token.value)
 	}
 
-	return { token, getUserInfo, setUserInfo }
+	return { token, getUserInfo, userInfo, clearUserInfo, setUserInfo }
 })
 export default useUserStore

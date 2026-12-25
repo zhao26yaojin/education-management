@@ -27,3 +27,4 @@ security:
     whites:
       - /acl/user/auth/login
       - /acl/user/auth/register
+      - /acl/user/auth/logout
